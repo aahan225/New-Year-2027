@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<title>Happy New Year 2027 — A Greeting, Its History, and the Calendar</title>
+<meta name="description" content="A New Year greeting for everyone, the 4,000-year history of New Year's Day, and how the Gregorian calendar works — with one sound.mp3 for the music.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1020'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23e2b45c'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a1020;
+    --ink:#f2e9d6;
+    --ink-soft:#c6c1b4;
+    --dim:#8d97ad;
+    --gold:#e2b45c;
+    --gold-hi:#f6d892;
+    --line:rgba(226,180,92,.17);
+    --card:rgba(255,255,255,.035);
+    --topbar:rgba(10,16,32,.72);
+    --paper-ink:#1b2236;
+    --font-display:"Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-body:"Instrument Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+    --font-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font-body);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    background:
+      radial-gradient(1100px 620px at 72% -8%, rgba(226,180,92,.14), transparent 62%),
+      radial-gradient(820px 560px at -6% 24%, rgba(64,96,170,.18), transparent 60%),
+      radial-gradient(700px 500px at 100% 70%, rgba(120,80,160,.08), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+  }
+  body.locked{overflow:hidden}
+  ::selection{background:var(--gold); color:#17130a}
+  a{color:inherit}
+
+  /* ---------- the sky (stars, gold dust, shooting stars, fireworks) ---------- */
+  #sky{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+  main, .topbar, .footer{position:relative; z-index:1}
+
+  /* ---------- the gate ---------- */
+  .gate{
+    position:fixed; inset:0; z-index:100;
+    display:grid; place-items:center; text-align:center; padding:28px;
+    background:
+      radial-gradient(900px 620px at 50% 118%, rgba(226,180,92,.30), transparent 64%),
+      radial-gradient(760px 520px at 50% -12%, rgba(70,100,180,.30), transparent 62%),
+      #070c1a;
+    color:#f2e9d6;
+    transition:opacity .9s ease, visibility .9s ease;
+  }
+  .gate.leaving{opacity:0; visibility:hidden; pointer-events:none}
+  #gateStars{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+  .gate-star{position:absolute; border-radius:50%; background:#ffe9b8; animation:twinkle var(--tw,4s) ease-in-out infinite alternate}
+  @keyframes twinkle{from{opacity:.12; transform:scale(.8)} to{opacity:.85; transform:scale(1.15)}}
+  .gate-inner{position:relative; max-width:820px}
+  .gate-kicker{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.26em; text-transform:uppercase; color:#e2b45c; margin:0 0 24px}
+  .gate-title{font-family:var(--font-display); font-size:clamp(3.1rem,10.5vw,7.4rem); line-height:.93; letter-spacing:-.02em; margin:0}
+  .gate-title em{font-style:italic; color:#f6d892}
+  .gate-title span{display:block; color:#e2b45c; letter-spacing:-.045em}
+  .gate-sub{margin:24px auto 36px; max-width:44ch; color:#b9c0d4; font-size:clamp(.98rem,1.5vw,1.12rem)}
+  .gate-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 34px; border-radius:999px; border:0; cursor:pointer;
+    background:linear-gradient(180deg,#f6d892,#e2b45c); color:#17130a;
+    font-family:var(--font-body); font-size:1rem; font-weight:600; letter-spacing:.01em;
+    box-shadow:0 18px 40px -16px rgba(226,180,92,.8);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .gate-btn:hover{transform:translateY(-2px); box-shadow:0 24px 46px -16px rgba(226,180,92,.95)}
+  .gate-btn:focus-visible{outline:2px solid #f6d892; outline-offset:3px}
+  .gate-note{margin:20px 0 0; font-size:.78rem; color:#7f8aa3; letter-spacing:.02em}
+
+  /* ---------- scroll progress ---------- */
+  .progress{position:fixed; top:0; left:0; right:0; height:2px; z-index:45; pointer-events:none;
+    transform-origin:0 50%; transform:scaleX(0);
+    background:linear-gradient(90deg, var(--gold), var(--gold-hi));}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:13px clamp(16px,4vw,40px);
+    background:var(--topbar);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:inline-flex; align-items:center; gap:9px; font-family:var(--font-display); font-size:1.18rem; letter-spacing:.01em; text-decoration:none; color:var(--ink); white-space:nowrap}
+  .brand-mark{color:var(--gold); font-size:.95em; line-height:1}
+  .nav{display:flex; gap:24px; font-size:.88rem}
+  .nav a{color:var(--dim); text-decoration:none; transition:color .2s}
+  .nav a:hover{color:var(--gold-hi)}
+  @media (max-width:620px){ .nav{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:var(--maxw); margin:0 auto;
+    padding:clamp(44px,7vw,92px) clamp(20px,4vw,40px) clamp(56px,7vw,96px);
+    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
+    gap:clamp(24px,5vw,56px); align-items:center;
+  }
+  @media (max-width:900px){ .hero{grid-template-columns:1fr} }
+  .eyebrow{display:flex; align-items:center; gap:10px; margin:0; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--gold)}
+  .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--gold); flex:none}
+  h1{font-family:var(--font-display); font-weight:400; font-size:clamp(3.3rem,9.6vw,7.6rem); line-height:.93; letter-spacing:-.02em; margin:20px 0 0}
+  h1 em{font-style:italic; color:var(--gold-hi)}
+  h1 .year{display:block; color:var(--gold); font-style:normal; letter-spacing:-.045em; text-shadow:0 0 70px rgba(226,180,92,.22)}
+  .hero-sub{font-size:clamp(1rem,1.5vw,1.1rem); color:var(--ink-soft); max-width:44ch; margin:26px 0 0}
+
+  .countdown{display:flex; flex-wrap:wrap; gap:10px; margin-top:34px}
+  .cd{min-width:82px; padding:12px 10px 10px; text-align:center; border:1px solid var(--line); border-radius:12px; background:var(--card); backdrop-filter:blur(4px)}
+  .cd-num{display:block; font-family:var(--font-mono); font-size:clamp(1.5rem,3.2vw,2rem); line-height:1.1; color:var(--gold-hi); font-variant-numeric:tabular-nums}
+  .cd-lab{display:block; margin-top:2px; font-family:var(--font-mono); font-size:.62rem; letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+  @media (max-width:520px){
+    .countdown{flex-wrap:nowrap; gap:8px}
+    .cd{min-width:0; flex:1 1 0; padding:10px 4px 8px}
+    .cd-num{font-size:1.32rem}
+  }
+  .cd-caption{font-size:.86rem; color:var(--dim); margin:12px 0 0}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 22px; border-radius:999px; border:1px solid transparent;
+    font-family:var(--font-body); font-size:.95rem; font-weight:600; letter-spacing:.01em;
+    text-decoration:none; cursor:pointer; white-space:nowrap;
+    transition:transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn:focus-visible, .tab:focus-visible, .music-fab:focus-visible, .word-card:focus-visible{outline:2px solid var(--gold); outline-offset:2px}
+  .btn-primary{background:var(--gold); color:#17130a}
+  .btn-primary:hover{background:var(--gold-hi); transform:translateY(-1px)}
+  .btn-ghost{background:transparent; border-color:var(--line); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-hi)}
+  .btn-block{width:100%}
+
+  .hero-clock{justify-self:center; text-align:center}
+  .clock{width:min(340px,78vw); height:auto; filter:drop-shadow(0 30px 46px rgba(0,0,0,.55))}
+  .clock .tick{stroke:#2a3050; stroke-opacity:.68; stroke-width:1.3}
+  .clock .tick-major{stroke:#151a2e; stroke-opacity:.95; stroke-width:3.2}
+  .clock-num{font-family:var(--font-display); font-size:31px; fill:#1c2236}
+  .clock-brand{font-family:var(--font-mono); font-size:8.5px; letter-spacing:.34em; fill:#8a6a22}
+  .clock-caption{font-family:var(--font-mono); font-size:.66rem; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); margin:10px 0 0}
+
+  /* ---------- sections ---------- */
+  .section{max-width:var(--maxw); margin:0 auto; padding:clamp(60px,8vw,116px) clamp(20px,4vw,40px); scroll-margin-top:64px}
+  .section-head{max-width:780px; margin-bottom:clamp(34px,5vw,60px)}
+  .label{display:flex; align-items:center; gap:10px; margin:0 0 16px; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold)}
+  h2{font-family:var(--font-display); font-weight:400; font-size:clamp(2.1rem,5vw,3.8rem); line-height:1.03; letter-spacing:-.015em; margin:0 0 18px}
+  h2 em{font-style:italic; color:var(--gold-hi)}
+  .lead{font-size:clamp(1rem,1.5vw,1.12rem); color:var(--ink-soft); margin:0; max-width:64ch}
+  .sub-head{font-family:var(--font-display); font-weight:400; font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 18px}
+
+  /* ---------- the wish ---------- */
+  .wish-grid{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr); gap:clamp(20px,3.5vw,40px); align-items:start}
+  @media (max-width:920px){ .wish-grid{grid-template-columns:1fr} }
+
+  .card{
+    position:relative; overflow:hidden; color:var(--paper-ink);
+    background:linear-gradient(158deg,#fdf8ea 0%, #f5ebd3 56%, #efe2c4 100%);
+    border:1px solid rgba(180,140,60,.55); border-radius:14px;
+    padding:clamp(26px,4.4vw,58px);
+    box-shadow:0 44px 84px -32px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.7);
+  }
+  .card::before{content:""; position:absolute; inset:12px; border:1px solid rgba(160,120,40,.34); border-radius:8px; pointer-events:none}
+  .card::after{content:""; position:absolute; right:-70px; top:-70px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle at 35% 35%, rgba(226,180,92,.34), transparent 66%); pointer-events:none}
+  .card-inner{position:relative; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+  .card-inner.tilting{transition:transform .12s linear}
+  .sheen{position:absolute; inset:-14px; border-radius:12px; pointer-events:none; opacity:0; transition:opacity .3s ease; z-index:0;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.55), transparent 62%); mix-blend-mode:soft-light}
+  .card-inner.tilting .sheen{opacity:1}
+  .card-head{position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px}
+  .card-tag{font-family:var(--font-mono); font-size:.68rem; letter-spacing:.2em; text-transform:uppercase; color:#8a6a22; padding-top:6px}
+  .seal{flex:none; width:60px; height:60px; border-radius:50%; display:grid; place-items:center; border:2px solid #b8892c; color:#8a6a22; font-family:var(--font-display); font-size:1.05rem; transform:rotate(8deg); box-shadow:inset 0 0 0 3px rgba(184,137,44,.16)}
+  .salutation{position:relative; z-index:1; font-family:var(--font-display); font-size:clamp(1.5rem,2.6vw,1.9rem); margin:0 0 12px}
+  .wish-lead{position:relative; z-index:1; font-family:var(--font-display); font-size:clamp(1.7rem,3.4vw,2.65rem); line-height:1.14; letter-spacing:-.01em; margin:0 0 22px; color:#131a2c}
+  .wish-body{position:relative; z-index:1; font-size:clamp(.98rem,1.25vw,1.05rem); line-height:1.76; color:#39415a; margin:0 0 16px; max-width:60ch}
+  .ornament{position:relative; z-index:1; display:block; margin:26px 0 16px; color:#b8892c}
+  .wish-hindi{position:relative; z-index:1; font-family:"Noto Serif Devanagari", var(--font-display); font-size:clamp(1.05rem,1.8vw,1.28rem); color:#7a5a18; margin:0 0 16px}
+  .sign{position:relative; z-index:1; font-family:var(--font-display); font-style:italic; font-size:1.32rem; margin:0}
+  .sign-name{font-style:normal; border-bottom:1px solid rgba(160,120,40,.45)}
+
+  .wish-side{display:flex; flex-direction:column; gap:18px}
+  .side-block{border:1px solid var(--line); border-radius:16px; padding:20px; background:var(--card); backdrop-filter:blur(4px)}
+  .side-label{display:block; margin-bottom:10px; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold)}
+  .input{width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); font-family:var(--font-body); font-size:1rem; outline:none; transition:border-color .2s}
+  .input::placeholder{color:var(--dim); opacity:.75}
+  .input:focus{border-color:var(--gold)}
+  .hint{font-size:.8rem; color:var(--dim); margin:10px 0 0}
+  .wish-side .btn + .btn{margin-top:10px}
+  .wish-tabs{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
+  .tab{padding:8px 12px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--dim); cursor:pointer; font-family:var(--font-mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; transition:background .2s, color .2s, border-color .2s}
+  .tab:hover{color:var(--ink); border-color:var(--gold)}
+  .tab[aria-selected="true"]{background:var(--gold); border-color:var(--gold); color:#17130a}
+  .tab-text{margin:0; min-height:4.4em; font-family:var(--font-display); font-size:1.22rem; line-height:1.4; color:var(--ink-soft)}
+  .tab-text.pop{animation:fadeUp .4s ease}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+
+  /* ---------- a word for your year ---------- */
+  .word-band{
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:clamp(20px,4vw,48px); align-items:center;
+    margin-top:clamp(24px,3.6vw,40px); padding:clamp(22px,3.4vw,40px);
+    border:1px solid var(--line); border-radius:22px;
+    background:linear-gradient(140deg, rgba(226,180,92,.09), rgba(255,255,255,.015) 58%);
+  }
+  @media (max-width:820px){ .word-band{grid-template-columns:1fr} }
+  .word-copy h3{font-family:var(--font-display); font-weight:400; font-size:clamp(1.7rem,3.2vw,2.4rem); line-height:1.1; margin:0 0 10px}
+  .word-copy p{margin:0; max-width:52ch; color:var(--ink-soft)}
+  .word-card{
+    position:relative; overflow:hidden; cursor:pointer; user-select:none;
+    display:flex; flex-direction:column; justify-content:center; gap:6px;
+    min-height:210px; padding:26px 26px 22px; border-radius:18px;
+    border:1px solid rgba(226,180,92,.45);
+    background:linear-gradient(160deg, #131c36, #0c1224);
+    box-shadow:0 24px 50px -24px rgba(0,0,0,.85);
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .word-card:hover{transform:translateY(-3px); border-color:#e2b45c}
+  .word-kicker{font-family:var(--font-mono); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:#e2b45c}
+  .word-big{font-family:var(--font-display); font-size:clamp(2.4rem,5vw,3.2rem); line-height:1; color:#f6d892; margin:6px 0 2px}
+  .word-line{font-size:.95rem; line-height:1.5; color:#c6c1b4; min-height:3em}
+  .word-hint{font-family:var(--font-mono); font-size:.6rem; letter-spacing:.16em; text-transform:uppercase; color:#7f8aa3}
+  .word-card.show .word-big{animation:popIn .55s cubic-bezier(.2,.8,.2,1)}
+  .word-card.show .word-line{animation:fadeUp .55s ease}
+  @keyframes popIn{from{opacity:0; transform:translateY(10px) scale(.96)} to{opacity:1; transform:none}}
+
+  /* ---------- history timeline ---------- */
+  .timeline{list-style:none; margin:0 auto; padding:0; position:relative; max-width:960px}
+  .timeline::before{content:""; position:absolute; left:50%; top:6px; bottom:6px; width:1px; transform:translateX(-50%);
+    background:linear-gradient(180deg, transparent, var(--line) 6%, var(--line) 94%, transparent)}
+  .tl-item{position:relative; width:50%; margin:0 0 42px; padding:0 44px 0 0; text-align:right}
+  .tl-item:nth-child(even){margin-left:50%; padding:0 0 0 44px; text-align:left}
+  .tl-item::before{content:""; position:absolute; top:9px; right:-5px; width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 5px var(--bg)}
+  .tl-item:nth-child(even)::before{right:auto; left:-5px}
+  .tl-year{font-family:var(--font-mono); font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 6px}
+  .tl-title{font-family:var(--font-display); font-weight:400; font-size:clamp(1.3rem,2.2vw,1.68rem); line-height:1.16; margin:0 0 6px}
+  .tl-text{margin:0; font-size:.95rem; line-height:1.66; color:var(--ink-soft)}
+  @media (max-width:760px){
+    .timeline::before{left:5px; transform:none}
+    .tl-item, .tl-item:nth-child(even){width:100%; margin-left:0; padding:0 0 0 30px; text-align:left}
+    .tl-item::before, .tl-item:nth-child(even)::before{left:1px; right:auto}
+  }
+
+  /* ---------- calendar ---------- */
+  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin-bottom:clamp(26px,3.6vw,40px)}
+  .fact{display:flex; flex-direction:column; gap:3px; padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--card); backdrop-filter:blur(4px)}
+  .fact-num{font-family:var(--font-display); font-size:2.05rem; line-height:1.05; color:var(--gold-hi)}
+  .fact-lab{font-size:.8rem; color:var(--dim); line-height:1.45}
+  .note-strip{margin:0 0 clamp(26px,4vw,44px); padding:16px 20px; border-left:2px solid var(--gold); border-radius:0 12px 12px 0; background:var(--card); color:var(--ink-soft); font-size:.95rem; max-width:820px}
+  .note-strip strong{color:var(--ink)}
+
+  .cal-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-bottom:clamp(34px,5vw,56px)}
+  @media (max-width:820px){ .cal-grid{grid-template-columns:1fr} }
+  .panel{border:1px solid var(--line); border-radius:18px; padding:clamp(20px,3vw,32px); background:var(--card); backdrop-filter:blur(4px)}
+  .panel h3{font-family:var(--font-display); font-weight:400; font-size:1.7rem; line-height:1.15; margin:0 0 8px}
+  .panel-sub{font-size:.9rem; color:var(--dim); margin:0 0 18px}
+  .leap-form{display:flex; gap:10px}
+  .leap-form .input{max-width:180px}
+  .leap-out{margin-top:18px; font-size:.95rem; color:var(--ink-soft); min-height:4em}
+  .leap-out strong{color:var(--gold-hi); font-weight:600}
+  .leap-steps{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+  .step{font-family:var(--font-mono); font-size:.68rem; padding:6px 10px; border-radius:8px; border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--dim)}
+  .step.yes{border-color:rgba(226,180,92,.55); color:var(--gold-hi)}
+  .step.no{opacity:.65}
+
+  .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:5px; max-width:400px}
+  .cal-dow{font-family:var(--font-mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); text-align:center; padding-bottom:3px}
+  .cal-day{aspect-ratio:1; display:grid; place-items:center; border:1px solid var(--line); border-radius:8px; font-family:var(--font-mono); font-size:.8rem; color:var(--ink-soft); background:rgba(255,255,255,.02)}
+  .cal-day.empty{border-color:transparent; background:none}
+  .cal-day.edge{border-color:var(--gold); color:var(--gold-hi)}
+  .cal-note{font-size:.8rem; color:var(--dim); margin:12px 0 0}
+
+  .tbl-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:var(--card)}
+  table.months{width:100%; min-width:540px; border-collapse:collapse; font-size:.94rem}
+  .months th{font-family:var(--font-mono); font-weight:500; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); text-align:left; padding:14px 16px; border-bottom:1px solid var(--line)}
+  .months td{padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); vertical-align:top}
+  .months tr:last-child td{border-bottom:none}
+  .months tbody tr:nth-child(even) td{background:rgba(255,255,255,.022)}
+  .months td:first-child{font-family:var(--font-mono); font-size:.78rem; color:var(--dim); width:46px}
+  .months td:nth-child(2){color:var(--ink); font-weight:600; white-space:nowrap}
+  .months td:nth-child(3){font-family:var(--font-mono); color:var(--gold-hi); white-space:nowrap}
+
+  /* ---------- footer ---------- */
+  .footer{max-width:var(--maxw); margin:0 auto; padding:44px clamp(20px,4vw,40px) 110px; border-top:1px solid var(--line)}
+  .footer-big{font-family:var(--font-display); font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 8px}
+  .footer-small{font-size:.8rem; color:var(--dim); margin:0; max-width:78ch}
+
+  /* ---------- music button, toast ---------- */
+  .music-fab{
+    position:fixed; right:18px; bottom:18px; z-index:50;
+    display:inline-flex; align-items:center; gap:10px;
+    padding:12px 18px 12px 14px; border-radius:999px;
+    border:1px solid rgba(226,180,92,.5);
+    background:rgba(12,18,34,.9); color:var(--gold-hi);
+    font-family:var(--font-mono); font-size:.68rem; letter-spacing:.14em; text-transform:uppercase;
+    cursor:pointer; backdrop-filter:blur(8px);
+    box-shadow:0 14px 34px -12px rgba(0,0,0,.75);
+    transition:border-color .2s, transform .2s, color .2s;
+  }
+  .music-fab:hover{border-color:var(--gold); transform:translateY(-1px)}
+  .eq{display:inline-flex; align-items:flex-end; gap:2px; height:14px}
+  .eq i{display:block; width:3px; height:4px; background:currentColor; border-radius:1px}
+  .music-fab.is-playing .eq i{animation:eq .9s ease-in-out infinite}
+  .music-fab.is-playing .eq i:nth-child(2){animation-delay:.15s}
+  .music-fab.is-playing .eq i:nth-child(3){animation-delay:.3s}
+  .music-fab.is-playing .eq i:nth-child(4){animation-delay:.45s}
+  @keyframes eq{0%,100%{height:4px} 50%{height:14px}}
+  .music-fab.is-missing{border-color:rgba(255,140,140,.55); color:#ffb9b9}
+  .toast{position:fixed; left:50%; bottom:88px; transform:translate(-50%,12px); z-index:60; max-width:min(92vw,480px); padding:12px 16px; border-radius:12px;
+    background:rgba(14,20,38,.96); border:1px solid var(--line); color:var(--ink); font-size:.86rem; opacity:0; pointer-events:none; transition:opacity .3s, transform .3s}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+
+  /* ---------- reveal ---------- */
+  [data-reveal]{opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s)}
+  [data-reveal].in{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+    [data-reveal]{opacity:1 !important; transform:none !important}
+  }
+
+  /* ---------- light theme ---------- */
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f6efe0; --ink:#1a2136; --ink-soft:#3d4559; --dim:#6a7284;
+      --gold:#9a6a1c; --gold-hi:#7a5210;
+      --line:rgba(120,90,30,.22); --card:rgba(26,33,54,.035);
+      --topbar:rgba(246,239,224,.86);
+    }
+    .music-fab{background:rgba(255,250,240,.94); color:#7a5210; box-shadow:0 14px 34px -16px rgba(70,45,10,.5)}
+    .toast{background:#fffaf0}
+    .btn-primary, .tab[aria-selected="true"]{color:#fff8e6}
+    .clock{filter:drop-shadow(0 18px 32px rgba(120,90,30,.18))}
+    .card{box-shadow:0 44px 84px -36px rgba(90,60,10,.5)}
+    .step, .cal-day{background:rgba(26,33,54,.03)}
+    .months tbody tr:nth-child(even) td{background:rgba(26,33,54,.03)}
+    .input{background:rgba(255,255,255,.6)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= THE GATE ================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div id="gateStars" aria-hidden="true"></div>
+  <div class="gate-inner">
+    <p class="gate-kicker">31 December 2026 &middot; Thursday</p>
+    <p class="gate-title" id="gateTitle">Happy <em>New Year</em><span>2027</span></p>
+    <p class="gate-sub">A wish for everyone, a little history, the calendar we live by &mdash; and a song.</p>
+    <button class="gate-btn" id="enterBtn" type="button">Enter the new year</button>
+    <p class="gate-note">Turn the sound on &mdash; the music is part of it.</p>
+  </div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">&#10022;</span> New Year 2027</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#wish">The wish</a>
+    <a href="#history">History</a>
+    <a href="#calendar">Calendar</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="greeting">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> <span id="todayLine">31 December 2026</span></p>
+      <h1>Happy<br><em>New Year</em><span class="year">2027</span></h1>
+      <p class="hero-sub">A page of good wishes, a little history, and the calendar we all live by.</p>
+
+      <div class="countdown" id="countdown" aria-label="Time left until the new year">
+        <div class="cd"><span class="cd-num" id="cdD">00</span><span class="cd-lab">Days</span></div>
+        <div class="cd"><span class="cd-num" id="cdH">00</span><span class="cd-lab">Hours</span></div>
+        <div class="cd"><span class="cd-num" id="cdM">00</span><span class="cd-lab">Minutes</span></div>
+        <div class="cd"><span class="cd-num" id="cdS">00</span><span class="cd-lab">Seconds</span></div>
+      </div>
+      <p class="cd-caption" id="cdCaption">until midnight, 1 January 2027 &mdash; in your time zone</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#wish" id="openWish">Open your wish</a>
+        <button class="btn btn-ghost" id="heroMusic" type="button">Play the music</button>
+      </div>
+    </div>
+
+    <div class="hero-clock">
+      <svg class="clock" viewBox="0 0 400 400" role="img" aria-label="A wall clock showing your local time">
+        <defs>
+          <linearGradient id="bezelG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff4d6"></stop>
+            <stop offset=".16" stop-color="#e9c47e"></stop>
+            <stop offset=".34" stop-color="#9a6c1e"></stop>
+            <stop offset=".5" stop-color="#f0d18e"></stop>
+            <stop offset=".68" stop-color="#855c17"></stop>
+            <stop offset=".86" stop-color="#efd396"></stop>
+            <stop offset="1" stop-color="#a97a26"></stop>
+          </linearGradient>
+          <linearGradient id="bezelDeep" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#4a3714"></stop>
+            <stop offset=".5" stop-color="#7a5c22"></stop>
+            <stop offset="1" stop-color="#2c2009"></stop>
+          </linearGradient>
+          <radialGradient id="dialG" cx="42%" cy="34%" r="78%">
+            <stop offset="0" stop-color="#fffefa"></stop>
+            <stop offset=".5" stop-color="#f7f0de"></stop>
+            <stop offset="1" stop-color="#e0d1b0"></stop>
+          </radialGradient>
+          <radialGradient id="dialShade" cx="50%" cy="50%" r="50%">
+            <stop offset=".7" stop-color="#4a3410" stop-opacity="0"></stop>
+            <stop offset="1" stop-color="#4a3410" stop-opacity=".3"></stop>
+          </radialGradient>
+          <linearGradient id="glassG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff" stop-opacity=".6"></stop>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"></stop>
+          </linearGradient>
+          <radialGradient id="capG" cx="36%" cy="30%" r="78%">
+            <stop offset="0" stop-color="#fff7de"></stop>
+            <stop offset=".45" stop-color="#e2b45c"></stop>
+            <stop offset="1" stop-color="#6f4b10"></stop>
+          </radialGradient>
+          <linearGradient id="handG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3b4366"></stop>
+            <stop offset=".5" stop-color="#0c1120"></stop>
+            <stop offset="1" stop-color="#2b3352"></stop>
+          </linearGradient>
+          <filter id="handShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="2.4" dy="3.6" stdDeviation="2.2" flood-color="#2a1c05" flood-opacity=".45"></feDropShadow>
+          </filter>
+          <clipPath id="dialClip"><circle cx="200" cy="200" r="168"></circle></clipPath>
+        </defs>
+
+        <!-- brass bezel -->
+        <circle cx="200" cy="200" r="196" fill="url(#bezelG)"></circle>
+        <circle cx="200" cy="200" r="196" fill="none" stroke="#5a4010" stroke-width="1.4" stroke-opacity=".6"></circle>
+        <circle cx="200" cy="200" r="186" fill="url(#bezelDeep)"></circle>
+        <circle cx="200" cy="200" r="178" fill="#0f0b04"></circle>
+
+        <!-- ivory dial -->
+        <circle cx="200" cy="200" r="170" fill="url(#dialG)"></circle>
+        <circle cx="200" cy="200" r="170" fill="url(#dialShade)"></circle>
+
+        <!-- ticks, numerals, lettering -->
+        <g id="clockTicks"></g>
+        <g id="clockNums"></g>
+        <text class="clock-brand" x="200" y="112" text-anchor="middle">NEW YEAR</text>
+        <text class="clock-brand" x="200" y="300" text-anchor="middle">2027</text>
+
+        <!-- hands -->
+        <g filter="url(#handShadow)">
+          <g id="handHour">
+            <path d="M200 104 L208 136 L203.5 150 L203.5 200 L196.5 200 L196.5 150 L192 136 Z" fill="url(#handG)"></path>
+          </g>
+          <g id="handMin">
+            <path d="M200 46 L205 118 L202.5 200 L197.5 200 L195 118 Z" fill="url(#handG)"></path>
+          </g>
+          <g id="handSec">
+            <line x1="200" y1="240" x2="200" y2="42" stroke="#b4761c" stroke-width="1.7" stroke-linecap="round"></line>
+            <circle cx="200" cy="224" r="5.5" fill="#b4761c"></circle>
+          </g>
+        </g>
+
+        <!-- centre cap -->
+        <circle cx="200" cy="200" r="9.5" fill="url(#capG)"></circle>
+        <circle cx="200" cy="200" r="9.5" fill="none" stroke="#5a4010" stroke-width=".8" stroke-opacity=".5"></circle>
+        <circle cx="197" cy="197" r="2.6" fill="#fff8e2" fill-opacity=".7"></circle>
+
+        <!-- glass -->
+        <g clip-path="url(#dialClip)" opacity=".5">
+          <ellipse cx="140" cy="108" rx="150" ry="72" fill="url(#glassG)" transform="rotate(-28 140 108)"></ellipse>
+        </g>
+        <path d="M64 150 A 148 148 0 0 1 150 58" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"></path>
+      </svg>
+      <p class="clock-caption">Your clock, right now</p>
+    </div>
+  </section>
+
+  <!-- ================= THE WISH ================= -->
+  <section class="section wish" id="wish">
+    <div class="section-head" data-reveal>
+      <p class="label"><span class="dot" aria-hidden="true"></span> 01 &middot; The Greeting</p>
+      <h2>A wish for <em>you</em></h2>
+      <p class="lead">This is the part that matters. Everything below it is just context.</p>
+    </div>
+
+    <div class="wish-grid">
+      <article class="card" id="wishCard" data-reveal>
+        <div class="card-inner" id="cardInner">
+          <div class="sheen" aria-hidden="true"></div>
+          <div class="card-head">
+            <span class="card-tag">New Year &middot; 2027</span>
+            <span class="seal" aria-hidden="true">2027</span>
+          </div>
+          <p class="salutation">Dear <span id="nameSlot">friend</span>,</p>
+          <p class="wish-lead">May the year ahead be gentle with your heart and generous with your dreams.</p>
+          <p class="wish-body">May you keep the people you love close, and the courage to begin again closer still. May your mornings arrive with purpose, your evenings with peace, and the ordinary days in between with small, steady joys. And when the year asks something difficult of you, may you find that you are stronger than the asking &mdash; and never short of light to borrow.</p>
+          <p class="wish-body">Here&rsquo;s to good health, honest work, brave choices, and slow, certain happiness. Happy New Year.</p>
+          <svg class="ornament" width="220" height="14" viewBox="0 0 220 14" fill="none" aria-hidden="true">
+            <path d="M0 7h96M124 7h96" stroke="currentColor" stroke-width="1" opacity=".55"></path>
+            <path d="M110 1l6 6-6 6-6-6 6-6z" fill="currentColor"></path>
+            <circle cx="98" cy="7" r="1.6" fill="currentColor"></circle>
+            <circle cx="122" cy="7" r="1.6" fill="currentColor"></circle>
+          </svg>
+          <p class="wish-hindi">नव वर्ष 2027 की हार्दिक शुभकामनाएँ</p>
+          <p class="sign">With warmth and best wishes,<br><span class="sign-name">for you and yours</span></p>
+        </div>
+      </article>
+
+      <aside class="wish-side" data-reveal style="--d:.1s">
+        <div class="side-block">
+          <label class="side-label" for="nameInput">Make it personal</label>
+          <input class="input" id="nameInput" type="text" placeholder="friend" maxlength="26" autocomplete="off">
+          <p class="hint">Type a name and the card rewrites itself. Leave it empty and the wish is for anyone at all.</p>
+        </div>
+
+        <div class="side-block">
+          <button class="btn btn-primary btn-block" id="sparkleBtn" type="button">Send a little sparkle</button>
+          <button class="btn btn-ghost btn-block" id="copyBtn" type="button">Copy the wish</button>
+          <button class="btn btn-ghost btn-block" id="shareBtn" type="button">Share this page</button>
+          <p class="hint" id="copyHint">Copies the message, not the confetti.</p>
+        </div>
+
+        <div class="side-block">
+          <p class="side-label">Four more wishes to pass on</p>
+          <div class="wish-tabs" role="tablist" aria-label="Short wishes">
+            <button class="tab" role="tab" aria-selected="true" data-w="0" type="button">For family</button>
+            <button class="tab" role="tab" aria-selected="false" data-w="1" type="button">For a friend</button>
+            <button class="tab" role="tab" aria-selected="false" data-w="2" type="button">For a colleague</button>
+            <button class="tab" role="tab" aria-selected="false" data-w="3" type="button">For everyone</button>
+          </div>
+          <p class="tab-text" id="tabText">To the ones who make a house a home &mdash; may the new year keep our table full, our laughter loud, and our worries small.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- a word for your year -->
+    <div class="word-band" data-reveal>
+      <div class="word-copy">
+        <p class="label"><span class="dot" aria-hidden="true"></span> A good wish to take with you</p>
+        <h3>Draw a word for your year</h3>
+        <p>Twelve words, one for each month. Tap the card, let one choose you, and carry it through 2027. Tap again if you would like another.</p>
+      </div>
+      <div class="word-card" id="wordCard" role="button" tabindex="0" aria-label="Draw a word for your year">
+        <span class="word-kicker">A word for your year</span>
+        <span class="word-big" id="wordBig">Tap to draw</span>
+        <span class="word-line" id="wordLine">One tap, one word to carry through 2027.</span>
+        <span class="word-hint" id="wordHint">Tap the card</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORY ================= -->
+  <section class="section history" id="history">
+    <div class="section-head" data-reveal>
+      <p class="label"><span class="dot" aria-hidden="true"></span> 02 &middot; History</p>
+      <h2>How the new year <em>got its date</em></h2>
+      <p class="lead">New Year&rsquo;s Day is often called the world&rsquo;s oldest celebration &mdash; the Babylonians were marking it about 4,000 years ago. The date, though, has wandered: from the spring equinox to 25 March to Christmas, and back to 1 January.</p>
+    </div>
+
+    <ol class="timeline">
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">c. 2000 BCE</p>
+        <h3 class="tl-title">Babylon&rsquo;s Akitu</h3>
+        <p class="tl-text">The oldest recorded New Year festival: eleven days of ritual beginning at the first new moon after the spring equinox, honouring the god Marduk and renewing the king&rsquo;s mandate. Even the resolutions are ancient &mdash; Babylonians promised to repay their debts.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">8th century BCE</p>
+        <h3 class="tl-title">Rome&rsquo;s ten-month year</h3>
+        <p class="tl-text">The early Roman calendar had ten months and 304 days, with the year starting at the spring equinox. King Numa Pompilius is credited with adding the months of January and February.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">46&ndash;45 BCE</p>
+        <h3 class="tl-title">Caesar chooses 1 January</h3>
+        <p class="tl-text">Julius Caesar, advised by the astronomers of his day, introduces the Julian calendar: 365 days plus a leap day every fourth year. It takes effect in 45 BCE with 1 January as the first day of the year &mdash; a nod to Janus, the two-faced god of beginnings, who looks back and forward at once.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">Middle Ages</p>
+        <h3 class="tl-title">The movable new year</h3>
+        <p class="tl-text">Medieval Christian Europe often began the year on 25 December or 25 March, the Feast of the Annunciation. England kept 25 March until 1752 &mdash; which is why old English dates between January and March are sometimes written with two years.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">1582</p>
+        <h3 class="tl-title">The Gregorian reform</h3>
+        <p class="tl-text">Pope Gregory XIII&rsquo;s bull <em>Inter Gravissimas</em>, issued on 24 February 1582, drops ten days &mdash; Thursday 4 October is followed by Friday 15 October &mdash; and restores 1 January as New Year&rsquo;s Day.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">1752</p>
+        <h3 class="tl-title">Britain and its colonies switch</h3>
+        <p class="tl-text">By then the gap had grown to eleven days: 2 September 1752 was followed by 14 September. Scotland had already moved its new year to 1 January in 1600.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">1918&ndash;1927</p>
+        <h3 class="tl-title">The last holdouts</h3>
+        <p class="tl-text">Russia adopted the Gregorian calendar in 1918, Greece in 1924 and Turkey in 1927. Today it is the world&rsquo;s civil standard.</p>
+      </li>
+      <li class="tl-item" data-reveal>
+        <p class="tl-year">Today</p>
+        <h3 class="tl-title">Many new years</h3>
+        <p class="tl-text">The Gregorian 1 January sits alongside Nowruz at the spring equinox, Rosh Hashanah, Diwali, Chinese New Year, Ugadi and many more &mdash; the world still keeps many beginnings.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ================= CALENDAR ================= -->
+  <section class="section calendar" id="calendar">
+    <div class="section-head" data-reveal>
+      <p class="label"><span class="dot" aria-hidden="true"></span> 03 &middot; The Gregorian Calendar</p>
+      <h2>The calendar in <em>your pocket</em></h2>
+      <p class="lead">The Gregorian calendar is the one on your phone: 12 months, 365 days, and a leap day almost every fourth February. Its whole trick is a single rule about which years get that extra day.</p>
+    </div>
+
+    <div class="facts">
+      <div class="fact" data-reveal><span class="fact-num">365</span><span class="fact-lab">days in a common year</span></div>
+      <div class="fact" data-reveal><span class="fact-num">12</span><span class="fact-lab">months, from January to December</span></div>
+      <div class="fact" data-reveal><span class="fact-num">97</span><span class="fact-lab">leap years in every 400</span></div>
+      <div class="fact" data-reveal><span class="fact-num">365.2425</span><span class="fact-lab">average length of a year, in days</span></div>
+      <div class="fact" data-reveal><span class="fact-num">10</span><span class="fact-lab">days dropped from October 1582</span></div>
+      <div class="fact" data-reveal><span class="fact-num">~3,000</span><span class="fact-lab">years for it to drift by a single day</span></div>
+    </div>
+
+    <p class="note-strip" data-reveal><strong>2027 at a glance:</strong> a common year of 365 days. 1 January 2027 falls on a Friday, and the next leap year is 2028 &mdash; 29 days of February, and 366 days in all.</p>
+
+    <div class="cal-grid">
+      <div class="panel" data-reveal>
+        <h3>Is it a leap year?</h3>
+        <p class="panel-sub">The rule: a year is a leap year if it is divisible by 4 &mdash; except century years, which must be divisible by 400.</p>
+        <form class="leap-form" id="leapForm">
+          <input class="input" id="yearInput" type="number" inputmode="numeric" min="1" max="9999" placeholder="e.g. 2028" aria-label="Year to check">
+          <button class="btn btn-primary" type="submit">Check</button>
+        </form>
+        <div class="leap-out" id="leapOut" aria-live="polite">Type a year and press Check. Try 2027, 2028, 1900 and 2000.</div>
+      </div>
+
+      <div class="panel" data-reveal style="--d:.08s">
+        <h3>October 1582 &mdash; ten days that never were</h3>
+        <p class="panel-sub">In the countries that adopted the reform, Thursday 4 October was followed by Friday 15 October. The week simply carried on.</p>
+        <div class="cal" id="oct1582" aria-label="Calendar of October 1582"></div>
+        <p class="cal-note">5&ndash;14 October 1582 never existed. Britain waited until 1752, and by then it had to drop eleven days.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-head" data-reveal>The twelve months</h3>
+    <div class="tbl-wrap" data-reveal>
+      <table class="months">
+        <thead>
+          <tr><th scope="col">#</th><th scope="col">Month</th><th scope="col">Days</th><th scope="col">Where the name comes from</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>01</td><td>January</td><td>31</td><td>Janus, the Roman god of beginnings and doorways &mdash; the two-faced god who looks back and forward.</td></tr>
+          <tr><td>02</td><td>February</td><td>28 or 29</td><td>From <em>februa</em>, the Roman purification festival. The leap day lives here.</td></tr>
+          <tr><td>03</td><td>March</td><td>31</td><td>Mars, the Roman god of war. The old Roman year began in this month.</td></tr>
+          <tr><td>04</td><td>April</td><td>30</td><td>Probably from <em>aperire</em>, &ldquo;to open&rdquo; &mdash; the season when buds open.</td></tr>
+          <tr><td>05</td><td>May</td><td>31</td><td>Maia, the Roman goddess of growth.</td></tr>
+          <tr><td>06</td><td>June</td><td>30</td><td>Juno, the Roman queen of the gods.</td></tr>
+          <tr><td>07</td><td>July</td><td>31</td><td>Renamed for Julius Caesar, who was born in this month.</td></tr>
+          <tr><td>08</td><td>August</td><td>31</td><td>Renamed for Augustus, the first Roman emperor.</td></tr>
+          <tr><td>09</td><td>September</td><td>30</td><td><em>Septem</em> = seven: it was the seventh month of the old Roman year.</td></tr>
+          <tr><td>10</td><td>October</td><td>31</td><td><em>Octo</em> = eight.</td></tr>
+          <tr><td>11</td><td>November</td><td>30</td><td><em>Novem</em> = nine.</td></tr>
+          <tr><td>12</td><td>December</td><td>31</td><td><em>Decem</em> = ten &mdash; and the last month of the year.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-big">Happy New Year, 2027.</p>
+  <p class="footer-small">Made with care for the new year. Sources: Encyclopaedia Britannica, History.com, Encyclopedia Virginia, timeanddate.com, NPR and EBSCO Research Starters.</p>
+</footer>
+
+<button class="music-fab" id="musicFab" type="button" aria-pressed="false" aria-label="Play background music">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="fab-label">Play music</span>
+</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="sound" src="sound.mp3" loop preload="auto"></audio>
+
+<noscript>
+  <style>
+    .gate{display:none !important}
+    [data-reveal]{opacity:1 !important; transform:none !important}
+  </style>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var rand = function (a, b) { return a + Math.random() * (b - a); };
+
+  /* =========================================================
+     1. THE SKY — stars, drifting gold dust, shooting stars, fireworks
+     ========================================================= */
+  var Sky = (function () {
+    var cvs = $('sky');
+    if (!cvs || !cvs.getContext) return { burst: function () {}, celebrate: function () {} };
+    var ctx = cvs.getContext('2d');
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var stars = [], dust = [], shots = [], parts = [];
+    var raf = null, lastT = 0, nextShot = 0, visible = true;
+    var FIRE = ['#f6d892', '#e2b45c', '#fff3d1', '#ffc07a', '#ff9a6b', '#cfe4ff'];
+
+    function buildStars() {
+      stars = [];
+      var n = Math.max(60, Math.min(150, Math.round(W * H / 13000)));
+      for (var i = 0; i < n; i++) {
+        stars.push({ x: Math.random() * W, y: Math.random() * H, r: rand(0.4, 1.5), a: rand(0.25, 0.9), sp: rand(0.5, 1.8), ph: rand(0, 6.28) });
+      }
+    }
+    function buildDust() {
+      dust = [];
+      var n = W < 700 ? 14 : 26;
+      for (var i = 0; i < n; i++) {
+        dust.push({ x: Math.random() * W, y: Math.random() * H, r: rand(1, 2.6), vy: rand(-0.28, -0.08), vx: rand(-0.14, 0.14), a: rand(0.1, 0.38), ph: rand(0, 6.28) });
+      }
+    }
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      cvs.width = Math.floor(W * dpr); cvs.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildStars(); buildDust();
+      if (reduceMotion) paint(0, true);
+    }
+
+    function spawnShot() {
+      var fromLeft = Math.random() < 0.5;
+      shots.push({
+        x: fromLeft ? rand(0, W * 0.5) : rand(W * 0.5, W),
+        y: rand(0, H * 0.35),
+        vx: (fromLeft ? 1 : -1) * rand(7, 11),
+        vy: rand(2.5, 4.5),
+        life: 1
+      });
+    }
+
+    function paint(dt, isStatic) {
+      ctx.clearRect(0, 0, W, H);
+      var k = dt / 16.67;
+      var i, p;
+
+      for (i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        if (!isStatic) s.ph += 0.02 * s.sp * k;
+        ctx.globalAlpha = s.a * (0.55 + 0.45 * Math.sin(s.ph));
+        ctx.fillStyle = '#ffe9b8';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 6.2832); ctx.fill();
+      }
+
+      for (i = 0; i < dust.length; i++) {
+        var d = dust[i];
+        if (!isStatic) {
+          d.x += d.vx * k; d.y += d.vy * k; d.ph += 0.02 * k;
+          if (d.y < -12) { d.y = H + 12; d.x = Math.random() * W; }
+          if (d.x < -12) d.x = W + 12; else if (d.x > W + 12) d.x = -12;
+        }
+        ctx.globalAlpha = d.a * (0.6 + 0.4 * Math.sin(d.ph));
+        ctx.fillStyle = '#f6d892';
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.2832); ctx.fill();
+      }
+
+      if (!isStatic) {
+        var now = (window.performance && performance.now) ? performance.now() : Date.now();
+        if (now > nextShot) { spawnShot(); nextShot = now + rand(6000, 13000); }
+      }
+      for (i = shots.length - 1; i >= 0; i--) {
+        var sh = shots[i];
+        sh.x += sh.vx * k; sh.y += sh.vy * k; sh.life -= 0.012 * k;
+        if (sh.life <= 0) { shots.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.min(1, sh.life) * 0.9;
+        ctx.strokeStyle = '#fff3d1'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(sh.x, sh.y); ctx.lineTo(sh.x - sh.vx * 9, sh.y - sh.vy * 9); ctx.stroke();
+      }
+
+      for (i = parts.length - 1; i >= 0; i--) {
+        p = parts[i];
+        p.vx *= Math.pow(0.985, k);
+        p.vy = p.vy * Math.pow(0.985, k) + 0.055 * k;
+        p.x += p.vx * k; p.y += p.vy * k; p.life -= p.decay * k;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.strokeStyle = p.color; ctx.lineWidth = p.size; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(p.x - p.vx * 1.8, p.y - p.vy * 1.8); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function frame(t) {
+      raf = null;
+      if (!visible) return;
+      raf = window.requestAnimationFrame(frame);
+      if (t - lastT < 30) return;              /* about 30 frames a second is plenty */
+      var dt = lastT ? Math.min(50, t - lastT) : 16;
+      lastT = t;
+      paint(dt, false);
+    }
+    function wake() {
+      if (raf === null && visible && !reduceMotion) raf = window.requestAnimationFrame(frame);
+    }
+
+    function burst(x, y, count, power) {
+      if (reduceMotion) return;
+      count = count || (W < 700 ? 46 : 76);
+      power = power || 1;
+      var base = FIRE[(Math.random() * 3) | 0];
+      var alt = FIRE[(Math.random() * FIRE.length) | 0];
+      for (var i = 0; i < count; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var sp = Math.random() * 5.2 * power + 1.2;
+        parts.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp - 0.6 * power,
+          life: 1, decay: rand(0.008, 0.02), size: rand(1.1, 2.4),
+          color: Math.random() < 0.72 ? base : alt
+        });
+      }
+      wake();
+    }
+
+    function celebrate() {
+      if (reduceMotion) return;
+      var spots = [[0.25, 0.3], [0.72, 0.24], [0.5, 0.42], [0.15, 0.55], [0.85, 0.5], [0.4, 0.2], [0.62, 0.58]];
+      spots.forEach(function (sp, i) {
+        setTimeout(function () { burst(W * sp[0], H * sp[1], W < 700 ? 40 : 72, 1.15); }, 170 * i + 120);
+      });
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      visible = !document.hidden;
+      if (visible) { lastT = 0; wake(); }
+      else if (raf !== null) { window.cancelAnimationFrame(raf); raf = null; }
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    wake();
+    return { burst: burst, celebrate: celebrate };
+  })();
+
+  /* =========================================================
+     2. THE GATE — the first click starts everything
+     ========================================================= */
+  (function gate() {
+    var gateEl = $('gate');
+    var stars = $('gateStars');
+    if (stars) {
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < 70; i++) {
+        var s = document.createElement('span');
+        s.className = 'gate-star';
+        var size = (Math.random() * 1.8 + 0.6).toFixed(2);
+        s.style.left = (Math.random() * 100).toFixed(2) + '%';
+        s.style.top = (Math.random() * 100).toFixed(2) + '%';
+        s.style.width = size + 'px';
+        s.style.height = size + 'px';
+        s.style.setProperty('--tw', (Math.random() * 4 + 2.5).toFixed(1) + 's');
+        s.style.animationDelay = (-Math.random() * 6).toFixed(1) + 's';
+        frag.appendChild(s);
+      }
+      stars.appendChild(frag);
+    }
+    if (!gateEl) return;
+
+    document.body.classList.add('locked');
+    var opened = false;
+
+    function enter() {
+      if (opened) return;
+      opened = true;
+      document.body.classList.remove('locked');
+      gateEl.classList.add('leaving');
+      setTimeout(function () { gateEl.style.display = 'none'; }, 950);
+      /* the click is our permission to start the music */
+      if (window.__nyStartMusic) window.__nyStartMusic();
+      setTimeout(function () { Sky.celebrate(); }, 260);
+    }
+
+    var btn = $('enterBtn');
+    if (btn) btn.addEventListener('click', enter);
+    gateEl.addEventListener('click', function (e) {
+      if (e.target === gateEl || (e.target.closest && e.target.closest('.gate-inner'))) enter();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!opened && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+        e.preventDefault();
+        enter();
+      }
+    });
+  })();
+
+  /* =========================================================
+     3. TODAY, THE CLOCK, THE COUNTDOWN
+     ========================================================= */
+  (function today() {
+    var el = $('todayLine');
+    if (!el) return;
+    try {
+      el.textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { /* keep the written date */ }
+  })();
+
+  (function clock() {
+    var ticks = $('clockTicks'), nums = $('clockNums');
+    var hour = $('handHour'), min = $('handMin'), sec = $('handSec');
+    if (!ticks || !hour) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    var C = 200;
+
+    for (var i = 0; i < 60; i++) {
+      var major = i % 5 === 0;
+      var r1 = major ? 143 : 152, r2 = 160;
+      var a = (i * 6 - 90) * Math.PI / 180;
+      var line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', (C + r1 * Math.cos(a)).toFixed(2));
+      line.setAttribute('y1', (C + r1 * Math.sin(a)).toFixed(2));
+      line.setAttribute('x2', (C + r2 * Math.cos(a)).toFixed(2));
+      line.setAttribute('y2', (C + r2 * Math.sin(a)).toFixed(2));
+      line.setAttribute('class', major ? 'tick tick-major' : 'tick');
+      line.setAttribute('stroke-linecap', 'round');
+      ticks.appendChild(line);
+    }
+
+    if (nums) {
+      for (var n = 1; n <= 12; n++) {
+        var ang = (n * 30 - 90) * Math.PI / 180;
+        var t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', (C + 122 * Math.cos(ang)).toFixed(2));
+        t.setAttribute('y', (C + 122 * Math.sin(ang)).toFixed(2));
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('dominant-baseline', 'central');
+        t.setAttribute('class', 'clock-num');
+        t.textContent = n;
+        nums.appendChild(t);
+      }
+    }
+
+    function draw() {
+      var now = new Date();
+      var s = now.getSeconds() + now.getMilliseconds() / 1000;
+      var m = now.getMinutes() + s / 60;
+      var h = (now.getHours() % 12) + m / 60;
+      sec.setAttribute('transform', 'rotate(' + (s * 6).toFixed(3) + ' ' + C + ' ' + C + ')');
+      min.setAttribute('transform', 'rotate(' + (m * 6).toFixed(3) + ' ' + C + ' ' + C + ')');
+      hour.setAttribute('transform', 'rotate(' + (h * 30).toFixed(3) + ' ' + C + ' ' + C + ')');
+    }
+
+    if (reduceMotion) {
+      draw();
+      setInterval(draw, 1000);
+      return;
+    }
+    /* a real clock does not tick: the second hand sweeps */
+    (function sweep() { draw(); window.requestAnimationFrame(sweep); })();
+  })();
+
+  (function countdown() {
+    var dEl = $('cdD'), hEl = $('cdH'), mEl = $('cdM'), sEl = $('cdS'), cap = $('cdCaption');
+    if (!dEl) return;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var lastYear = null;
+
+    function tick() {
+      var now = new Date();
+      var t = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+      var diff = t - now;
+      if (diff <= 0) { t = new Date(t.getFullYear() + 1, 0, 1, 0, 0, 0, 0); diff = t - now; }
+
+      var total = Math.floor(diff / 1000);
+      dEl.textContent = pad(Math.floor(total / 86400));
+      hEl.textContent = pad(Math.floor((total % 86400) / 3600));
+      mEl.textContent = pad(Math.floor((total % 3600) / 60));
+      sEl.textContent = pad(total % 60);
+
+      var isNewYearsDay = now.getMonth() === 0 && now.getDate() === 1;
+      cap.textContent = isNewYearsDay
+        ? 'Happy New Year! Counting down to 1 January ' + t.getFullYear()
+        : 'until midnight, 1 January ' + t.getFullYear() + ' \u2014 in your time zone';
+
+      if (lastYear !== null && lastYear !== t.getFullYear()) {
+        Sky.celebrate();
+        if (window.__nyToast) window.__nyToast('Happy New Year!');
+      }
+      lastYear = t.getFullYear();
+    }
+    tick();
+    setInterval(tick, 250);
+  })();
+
+  /* =========================================================
+     4. REVEAL ON SCROLL + SCROLL PROGRESS
+     ========================================================= */
+  (function reveal() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (items.length) {
+      if (reduceMotion) {
+        items.forEach(function (el) { el.classList.add('in'); });
+      } else {
+        var show = function (el) { el.classList.add('in'); };
+        var sweep = function () {
+          var vh = window.innerHeight || document.documentElement.clientHeight;
+          items.forEach(function (el) {
+            if (el.classList.contains('in')) return;
+            var r = el.getBoundingClientRect();
+            if (r.top < vh * 0.94 && r.bottom > 0) show(el);
+          });
+        };
+        var ticking = false;
+        var onScroll = function () {
+          if (ticking) return;
+          ticking = true;
+          (window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); })(function () {
+            ticking = false; sweep();
+          });
+        };
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
+            });
+          }, { threshold: 0.08, rootMargin: '0px 0px -5% 0px' });
+          items.forEach(function (el) { io.observe(el); });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.addEventListener('load', sweep);
+        sweep();
+        setTimeout(sweep, 600);
+        setTimeout(sweep, 2200);
+      }
+    }
+
+    var bar = $('progress');
+    if (bar) {
+      var update = function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+        bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    }
+  })();
+
+  /* =========================================================
+     5. THE WISH — name, tabs, copy, share, the tilt
+     ========================================================= */
+  (function wish() {
+    var nameSlot = $('nameSlot');
+    var nameInput = $('nameInput');
+    if (nameInput && nameSlot) {
+      nameInput.addEventListener('input', function () {
+        var v = nameInput.value.trim();
+        nameSlot.textContent = v || 'friend';
+      });
+    }
+
+    var shortWishes = [
+      'To the ones who make a house a home \u2014 may the new year keep our table full, our laughter loud, and our worries small.',
+      'May the new year bring you the kind of days you keep replaying \u2014 and the kind of people who feel like home.',
+      'May your work feel lighter, your wins feel bigger, and your coffee always still warm.',
+      'Wherever this year finds you \u2014 may it find you well: in good health, in kind company, and in the middle of something worth doing.'
+    ];
+    var tabs = document.querySelectorAll('.tab');
+    var tabText = $('tabText');
+    Array.prototype.forEach.call(tabs, function (tab) {
+      tab.addEventListener('click', function () {
+        Array.prototype.forEach.call(tabs, function (b) { b.setAttribute('aria-selected', 'false'); });
+        tab.setAttribute('aria-selected', 'true');
+        if (!tabText) return;
+        tabText.textContent = shortWishes[Number(tab.getAttribute('data-w'))] || shortWishes[0];
+        tabText.classList.remove('pop');
+        void tabText.offsetWidth;
+        tabText.classList.add('pop');
+      });
+    });
+
+    var copyBtn = $('copyBtn'), copyHint = $('copyHint'), shareBtn = $('shareBtn');
+    function say(msg) { if (copyHint) copyHint.textContent = msg; }
+    function fullWish() {
+      var n = (nameInput && nameInput.value.trim()) || 'friend';
+      return 'Dear ' + n + ',\n\n' +
+        'May the year ahead be gentle with your heart and generous with your dreams.\n\n' +
+        'May you keep the people you love close, and the courage to begin again closer still. ' +
+        'May your mornings arrive with purpose, your evenings with peace, and the ordinary days in between with small, steady joys. ' +
+        'And when the year asks something difficult of you, may you find that you are stronger than the asking \u2014 and never short of light to borrow.\n\n' +
+        'Here\u2019s to good health, honest work, brave choices, and slow, certain happiness. Happy New Year.\n\n' +
+        '\u0928\u0935 \u0935\u0930\u094d\u0937 2027 \u0915\u0940 \u0939\u093e\u0930\u094d\u0926\u093f\u0915 \u0936\u0941\u092d\u0915\u093e\u092e\u0928\u093e\u090f\u0901\n\n' +
+        'With warmth and best wishes,\nfor you and yours.';
+    }
+    function legacyCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = fullWish();
+        var done = function (ok) {
+          say(ok ? 'Copied. Paste it into any chat.' : 'Could not copy automatically \u2014 select the card text and copy it.');
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+        } else {
+          done(legacyCopy(text));
+        }
+      });
+    }
+    if (shareBtn) {
+      shareBtn.addEventListener('click', function () {
+        var url = window.location.href;
+        if (navigator.share) {
+          navigator.share({ title: 'Happy New Year 2027', text: 'A New Year wish for you.', url: url }).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { say('Link copied \u2014 send it to someone.'); }, function () { say('Copy the address bar link to share this page.'); });
+        } else {
+          say('Copy the address bar link to share this page.');
+        }
+      });
+    }
+
+    /* tilt + sheen on the card (desktop pointers only) */
+    var card = $('wishCard'), inner = $('cardInner');
+    if (card && inner && !reduceMotion && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        var rx = (0.5 - py) * 7, ry = (px - 0.5) * 9;
+        inner.classList.add('tilting');
+        inner.style.transform = 'perspective(1100px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+        inner.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        inner.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      });
+      card.addEventListener('pointerleave', function () {
+        inner.classList.remove('tilting');
+        inner.style.transform = '';
+      });
+    }
+  })();
+
+  /* =========================================================
+     6. A WORD FOR YOUR YEAR
+     ========================================================= */
+  (function wordDraw() {
+    var card = $('wordCard'), big = $('wordBig'), line = $('wordLine'), hint = $('wordHint');
+    if (!card || !big || !line) return;
+    var WORDS = [
+      { w: 'Begin',  l: 'Start before you feel ready. The first step is the whole trick.' },
+      { w: 'Breathe', l: 'When the year runs fast, let this be your pause.' },
+      { w: 'Brave',  l: 'Do the thing that makes your voice shake a little.' },
+      { w: 'Light',  l: 'Be the reason somebody\u2019s ordinary day gets brighter.' },
+      { w: 'Steady', l: 'Small, plain, repeated \u2014 that is how big things get built.' },
+      { w: 'Open',   l: 'Say yes a little more easily this year.' },
+      { w: 'Root',   l: 'Grow quietly. Let them see the fruit, not the roots.' },
+      { w: 'Kindle', l: 'Keep the small fire going. It will keep you warm.' },
+      { w: 'Wander', l: 'Take the longer way home once in a while.' },
+      { w: 'Listen', l: 'Ask one more question than you usually would.' },
+      { w: 'Mend',   l: 'Fix the thing you have been walking around.' },
+      { w: 'Bloom',  l: 'Be a work in progress and a finished thing at once.' }
+    ];
+    var last = -1;
+
+    function draw() {
+      var i;
+      do { i = (Math.random() * WORDS.length) | 0; } while (i === last && WORDS.length > 1);
+      last = i;
+      big.textContent = WORDS[i].w;
+      line.textContent = WORDS[i].l;
+      if (hint) hint.textContent = 'Tap again for another';
+      card.classList.remove('show');
+      void card.offsetWidth;
+      card.classList.add('show');
+      var r = card.getBoundingClientRect();
+      Sky.burst(r.left + r.width / 2, r.top + r.height / 2, 46, 0.85);
+    }
+
+    card.addEventListener('click', draw);
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); draw(); }
+    });
+  })();
+
+  /* =========================================================
+     7. OCTOBER 1582
+     ========================================================= */
+  (function oct1582() {
+    var grid = $('oct1582');
+    if (!grid) return;
+    var dows = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var html = '';
+    dows.forEach(function (d) { html += '<div class="cal-dow">' + d + '</div>'; });
+    /* 1 Oct 1582 was a Monday; 4 Oct (Thu) was followed directly by 15 Oct (Fri). */
+    var days = [1, 2, 3, 4, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31];
+    days.forEach(function (d) {
+      html += '<div class="cal-day' + ((d === 4 || d === 15) ? ' edge' : '') + '">' + d + '</div>';
+    });
+    var used = dows.length + days.length;
+    var cells = Math.ceil(used / 7) * 7;
+    for (var i = used; i < cells; i++) html += '<div class="cal-day empty"></div>';
+    grid.innerHTML = html;
+  })();
+
+  /* =========================================================
+     8. LEAP YEAR CHECKER
+     ========================================================= */
+  (function leap() {
+    var form = $('leapForm'), input = $('yearInput'), out = $('leapOut');
+    if (!form || !input || !out) return;
+
+    function check(y) {
+      var d4 = y % 4 === 0, d100 = y % 100 === 0, d400 = y % 400 === 0;
+      var isLeap = d4 && (!d100 || d400);
+      var steps = '<div class="leap-steps">' +
+        '<span class="step ' + (d4 ? 'yes' : 'no') + '">\u00f7 4 \u2192 ' + (d4 ? 'yes' : 'no') + '</span>';
+      if (d4) {
+        steps += '<span class="step ' + (d100 ? 'yes' : 'no') + '">\u00f7 100 \u2192 ' + (d100 ? 'yes' : 'no') + '</span>';
+        if (d100) steps += '<span class="step ' + (d400 ? 'yes' : 'no') + '">\u00f7 400 \u2192 ' + (d400 ? 'yes' : 'no') + '</span>';
+      }
+      steps += '</div>';
+
+      var verdict;
+      if (isLeap) {
+        verdict = '<strong>' + y + ' is a leap year.</strong> It has 366 days, and February has 29.';
+      } else if (d4 && d100 && !d400) {
+        verdict = '<strong>' + y + ' is a common year.</strong> It is divisible by 4 and by 100 but not by 400, so it gets 365 days.';
+      } else if (!d4) {
+        verdict = '<strong>' + y + ' is a common year.</strong> It is not divisible by 4, so it gets 365 days.';
+      } else {
+        verdict = '<strong>' + y + ' is a common year.</strong> It has 365 days.';
+      }
+      out.innerHTML = verdict + steps;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var y = parseInt(input.value, 10);
+      if (!y || y < 1 || y > 9999) { out.textContent = 'Please enter a year between 1 and 9999.'; return; }
+      check(y);
+    });
+  })();
+
+  /* =========================================================
+     9. MUSIC — one file, looping
+     ========================================================= */
+  (function music() {
+    var sound = $('sound'), fab = $('musicFab'), toast = $('toast'), heroBtn = $('heroMusic');
+    if (!sound || !fab) return;
+    var label = fab.querySelector('.fab-label');
+    var playing = false, missing = false, userStopped = false, autoTried = false;
+    var toastTimer = null, fadeTimer = null;
+
+    sound.loop = true;
+    sound.volume = 0.7;
+
+    function showToast(msg) {
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4600);
+    }
+    window.__nyToast = showToast;
+
+    function fadeTo(target, ms) {
+      clearInterval(fadeTimer);
+      var from = sound.volume, steps = Math.max(1, Math.round(ms / 50)), i = 0;
+      fadeTimer = setInterval(function () {
+        i++;
+        var v = from + (target - from) * (i / steps);
+        try { sound.volume = Math.max(0, Math.min(1, v)); } catch (e) {}
+        if (i >= steps) clearInterval(fadeTimer);
+      }, 50);
+    }
+
+    function setPlaying(v) {
+      playing = v;
+      fab.classList.toggle('is-playing', v);
+      fab.setAttribute('aria-pressed', v ? 'true' : 'false');
+      if (label) label.textContent = v ? 'Pause music' : 'Play music';
+    }
+
+    function markMissing() {
+      if (missing) return;
+      missing = true;
+      fab.classList.add('is-missing');
+      showToast('sound.mp3 was not found next to index.html \u2014 add the file and the music will play.');
+    }
+
+    function start() {
+      if (playing || missing) return;
+      /* the file may already have failed to load before this script ran */
+      if (sound.error || sound.networkState === 3) { markMissing(); return; }
+      var p;
+      try { sound.volume = 0.15; p = sound.play(); } catch (e) { markMissing(); return; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () { setPlaying(true); fadeTo(0.72, 1400); }, function (err) {
+          if (err && err.name === 'NotAllowedError') return;   /* needs a click */
+          markMissing();
+        });
+      } else {
+        setPlaying(true); fadeTo(0.72, 1400);
+      }
+    }
+
+    function stop() {
+      userStopped = true;
+      clearInterval(fadeTimer);
+      sound.pause();
+      setPlaying(false);
+    }
+
+    sound.addEventListener('error', markMissing);
+    sound.addEventListener('playing', function () { setPlaying(true); });
+    sound.addEventListener('pause', function () { setPlaying(false); });
+    sound.addEventListener('ended', function () {       /* belt and braces for the loop */
+      try { sound.currentTime = 0; sound.play(); } catch (e) {}
+    });
+
+    fab.addEventListener('click', function () {
+      if (playing) { stop(); }
+      else { userStopped = false; missing = false; fab.classList.remove('is-missing'); start(); }
+    });
+
+    if (heroBtn) {
+      heroBtn.addEventListener('click', function () {
+        userStopped = false; missing = false; fab.classList.remove('is-missing');
+        start();
+      });
+    }
+
+    /* the gate calls this on its first click */
+    window.__nyStartMusic = function () { userStopped = false; start(); };
+
+    /* if the page is opened without the gate (or the gate was skipped), any gesture still starts it */
+    function autoStart() {
+      if (autoTried || userStopped || playing) return;
+      autoTried = true;
+      start();
+    }
+    window.addEventListener('pointerdown', autoStart, { passive: true });
+    window.addEventListener('click', autoStart);
+
+    /* try at once: browsers that allow autoplay start the music before the first click */
+    setTimeout(function () { if (!playing && !missing && !userStopped) start(); }, 250);
+
+    /* the M key toggles the music, unless you are typing a name */
+    document.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      if (e.key === 'm' || e.key === 'M') {
+        if (playing) stop();
+        else { userStopped = false; missing = false; fab.classList.remove('is-missing'); start(); }
+      }
+    });
+  })();
+
+  /* =========================================================
+     10. SPARKLES FROM THE BUTTONS
+     ========================================================= */
+  (function sparks() {
+    var sparkleBtn = $('sparkleBtn');
+    if (sparkleBtn) {
+      sparkleBtn.addEventListener('click', function (e) {
+        var r = sparkleBtn.getBoundingClientRect();
+        Sky.burst(e.clientX || (r.left + r.width / 2), e.clientY || (r.top + r.height / 2), 90, 1);
+      });
+    }
+    var openWish = $('openWish');
+    if (openWish) {
+      openWish.addEventListener('click', function (e) {
+        Sky.burst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 60, 0.9);
+      });
+    }
+    /* click the empty night sky in the hero and a firework answers */
+    var hero = $('greeting');
+    if (hero) {
+      hero.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('a, button, input, .card')) return;
+        Sky.burst(e.clientX, e.clientY, 56, 1);
+      });
+    }
+  })();
+})();
+</script>
+</body>
+</html>
